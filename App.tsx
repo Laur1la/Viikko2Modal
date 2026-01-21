@@ -1,20 +1,38 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-export default function App() {
+const App = () => {
+  const [visible, setVisible] = useState(false);
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <Pressable onPress={() => setVisible(true)}>
+        <Text>Show modal</Text>
+      </Pressable>
+
+      <Modal
+        visible={visible}
+        transparent
+        onRequestClose={() => setVisible(false)}
+      >
+        <View style={styles.modal}>
+          <View style={styles.box}>
+            <Text>This is modal</Text>
+
+            <Pressable onPress={() => setVisible(false)}>
+              <Text>Close</Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  modal: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  box: { backgroundColor: 'white', padding: 20 },
 });
+
+export default App;
